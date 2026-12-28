@@ -1,0 +1,20 @@
+{
+  "name": "hunch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Predict, test, explain: interactive maths and science practice for a family",
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource-variable/familjen-grotesk": "^6.0.1",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}

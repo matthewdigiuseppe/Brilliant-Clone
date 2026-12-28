@@ -1,0 +1,173 @@
+// Brugklas mavo/havo, this year's topics.
+export const year1 = [
+  {
+    id: 'negatives', subject: 'Maths', title: 'Below zero', tone: 'sky', art: 'thermo',
+    blurb: 'Negative numbers, and which calculation goes first.',
+    skills: ['integers', 'order'],
+    lessons: [
+      {
+        id: 'jumps', title: 'Jumping past zero',
+        steps: [
+          { id: 'h', t: 'hunch', text: 'It is −3 °C and it gets 5 degrees **colder**. What is the temperature now?', options: ['−8 °C', '−2 °C', '2 °C'] },
+          { id: 'land', t: 'task', text: 'Start at −2 and land on **2** in exactly **4 jumps**.', w: { type: 'jumps', start: -2, target: 2, jumps: 4, moves: ['+5', '-3'] },
+            why: 'Adding moves right and subtracting moves left, also below zero. Two jumps of +5 and two of −3 make +4 in total. Getting 5 colder from −3 moves left to −8.', hint: 'You need +4 in total. How many jumps of +5?' },
+          { id: 'add', t: 'number', text: '−7 + 4 = ?', answer: -3, why: 'Start at −7 and move 4 to the right. You stop at −3, before reaching zero.', hint: 'Are you far enough to pass zero?' },
+          { id: 'minus-minus', t: 'number', text: '2 − (−6) = ?', answer: 8, why: 'Think of −6 as a debt of 6. Taking away a debt makes you 6 richer: 2 + 6 = 8.', hint: 'What happens to your money if someone takes away a debt?' },
+          { id: 'smallest', t: 'choice', text: 'Which number is the smallest?', options: ['−8', '3', '−12'], answer: 2,
+            wrong: { 0: 'Closer to zero than −12, so further to the right.', 1: '3 is above zero.' }, why: 'Further left on the number line is smaller. −12 °C is colder than −8 °C.' },
+          { id: 'gap', t: 'number', text: 'At night it is −4 °C, at noon 9 °C. How many degrees did it warm up?', unit: '°C', answer: 13, why: '4 degrees to reach zero, then 9 more: 13.', hint: 'First go to zero.' },
+          { id: 's', t: 'number', stretch: true, text: '−5 − (−8) + (−6) = ?', answer: -3, why: '−5 + 8 = 3, and then 3 − 6 = −3.', hint: 'Rewrite it without brackets first.' },
+        ],
+      },
+      {
+        id: 'order', title: 'What goes first?',
+        steps: [
+          { id: 'h', t: 'hunch', text: 'What is 2 + 3 × 4?', options: ['20', '14', 'Both are fine'] },
+          { id: 'flip', t: 'task', text: 'Multiplying can flip you to the other side of zero. Start at 3 and reach **4** in exactly **3 moves**.', w: { type: 'jumps', start: 3, target: 4, jumps: 3, moves: ['*-2', '+4'] },
+            why: '3 × −2 = −6, then −6 + 4 = −2, then −2 × −2 = 4. Multiplying by a negative flips sides, so doing it twice brings you back above zero.', hint: 'Your last move is × −2. Where must you be just before that?' },
+          { id: 'div-first', t: 'number', text: '18 − 6 ÷ 2 = ?', answer: 15, why: 'Multiplying and dividing go before adding and subtracting: 6 ÷ 2 = 3, and 18 − 3 = 15. In the same way, 2 + 3 × 4 = 14.', hint: 'Do the division first.' },
+          { id: 'brackets', t: 'number', text: '5 × (2 − 6) = ?', answer: -20, why: 'Brackets first: 2 − 6 = −4. Then 5 × −4 = −20.', hint: 'Start inside the brackets.' },
+          { id: 'square', t: 'choice', text: 'What is −3^2^, without brackets?', options: ['9', '−9', '−6'], answer: 1,
+            wrong: { 0: 'That is (−3)^2^. Without brackets, the square belongs only to the 3.', 2: 'Squaring is 3 × 3, not 3 × 2.' }, why: 'Powers go first: 3^2^ = 9, then the minus sign makes it −9. But (−3)^2^ = −3 × −3 = 9.' },
+          { id: 's', t: 'number', stretch: true, text: '20 − 3 × (−2)^2^ + 10 ÷ (−5) = ?', answer: 6, why: '(−2)^2^ = 4, so 3 × 4 = 12, and 10 ÷ −5 = −2. Then 20 − 12 − 2 = 6.', hint: 'Power, then × and ÷, then + and −.' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'percent', subject: 'Maths', title: 'Fractions and percent', tone: 'coral', art: 'pie',
+    blurb: 'Parts of a whole, and why +20% and −20% do not cancel.',
+    skills: ['fraction-of', 'percent-of', 'percent-change'],
+    lessons: [
+      {
+        id: 'parts', title: 'Part of what?',
+        steps: [
+          { id: 'h', t: 'hunch', text: 'What is 1/2 + 1/3?', options: ['2/5', '5/6', '1/6'] },
+          { id: 'bar', t: 'task', text: 'A school has 240 pupils. Slide until the bar shows **84 pupils**. What percentage is that?', w: { type: 'percent', total: 240, goal: 84, max: 100 },
+            why: '1% of 240 is 2.4, and 84 ÷ 2.4 = 35. So 84 pupils is 35%.', hint: '10% is 24 pupils. How many of those fit into 84?' },
+          { id: 'of', t: 'number', text: 'What is 3/4 of 60?', answer: 45, why: 'A quarter is 60 ÷ 4 = 15, and three of those make 45.', hint: 'Find one quarter first.' },
+          { id: 'sixths', t: 'number', text: '1/2 + 1/3 = ?/6. Which number goes on top?', answer: 5, why: '1/2 is 3/6 and 1/3 is 2/6, together 5/6. Adding tops and bottoms gives 2/5, which is *less* than a half: impossible.', hint: 'How many sixths is a half?' },
+          { id: 'compare', t: 'choice', text: 'Which is bigger, 3/8 or 2/5?', options: ['3/8', '2/5', 'They are equal'], answer: 1,
+            wrong: { 0: 'Write both as a decimal, or both in fortieths.', 2: 'Close, but not equal. Try fortieths.' }, why: '3/8 = 15/40 and 2/5 = 16/40. As percentages: 37.5% and 40%.' },
+          { id: 's', t: 'number', stretch: true, text: 'You read 2/5 of a book. The next day you read 1/3 of **what is left**. Now 60 pages remain. How many pages does the book have?', answer: 150,
+            why: 'After day one 3/5 is left. You then read a third of that (1/5), so 2/5 is left. If 2/5 is 60 pages, 1/5 is 30 and the whole book is 150.', hint: 'Draw a bar with five equal parts.' },
+        ],
+      },
+      {
+        id: 'change', title: 'Up and down',
+        steps: [
+          { id: 'h', t: 'hunch', text: 'A price goes up 20% and then down 20%. How does it end?', options: ['The same as before', 'Lower than before', 'Higher than before'] },
+          { id: 'bar', t: 'task', text: 'Shoes cost €80. The new price is **€100**. What percentage of the old price is that?', w: { type: 'percent', total: 80, goal: 100, max: 150 },
+            why: '€100 is 125% of €80, so the price went *up* by 25%. More than 100% simply means more than you started with.', hint: 'It must be over 100%. A quarter of 80 is 20.' },
+          { id: 'off', t: 'number', text: 'A €60 game is 25% off. What do you pay?', unit: 'euros', answer: 45, why: '25% of 60 is 15, and 60 − 15 = 45. Or directly: you pay 75%.', hint: '25% is a quarter.' },
+          { id: 'share', t: 'number', text: '12 of the 30 pupils in a class cycle to school. What percentage is that?', unit: '%', answer: 40, why: '12 ÷ 30 = 0.4, which is 40%.', hint: '3 pupils is 10% of the class.' },
+          { id: 'twice', t: 'choice', text: 'You get 10% off, and at the till another 10% off the new price. What is the total discount?', options: ['20%', '19%', '21%'], answer: 1,
+            wrong: { 0: 'The second 10% is taken from a smaller amount.', 2: 'The second discount is smaller than the first, not bigger.' }, why: 'From €100 you go to €90, then to €81: 19% off. For the same reason, up 20% and down 20% gives 100 → 120 → 96, which is lower.' },
+          { id: 's', t: 'number', stretch: true, text: 'After a 20% discount a jacket costs €48. What was the original price?', unit: 'euros', answer: 60, why: '€48 is 80% of the original. So 10% is €6 and 100% is €60. Adding 20% to 48 gives 57.60, which is wrong: the 20% was taken from the *old* price.', hint: '€48 is what percentage of the old price?' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'shapes', subject: 'Maths', title: 'Angles and area', tone: 'leaf', art: 'angle',
+    blurb: 'What stays the same when a shape is pulled about.',
+    skills: ['angle', 'area'],
+    lessons: [
+      {
+        id: 'angles', title: 'Three corners',
+        steps: [
+          { id: 'h', t: 'hunch', text: 'Add up the three angles of a small triangle, and of a huge one. Which total is bigger?', options: ['The huge triangle', 'They are the same', 'It depends on the shape'] },
+          { id: 'iso', t: 'task', text: 'Move the two bottom angles. Make the top angle **exactly 40°** with **equal** bottom angles.', w: { type: 'corners', top: 40, iso: true },
+            why: 'The three angles always make 180°, a straight line, whatever the size or shape. 180 − 40 = 140, shared equally: 70° each.', hint: 'How many degrees are left for the two bottom angles together?' },
+          { id: 'third', t: 'number', text: 'Two angles of a triangle are 35° and 85°. How big is the third?', unit: '°', answer: 60, why: '180 − 35 − 85 = 60.', hint: 'All three together make 180°.' },
+          { id: 'line', t: 'number', text: 'Two angles together form a straight line. One is 118°. How big is the other?', unit: '°', answer: 62, why: 'A straight line is 180°, and 180 − 118 = 62.', hint: 'A straight angle is 180°.' },
+          { id: 'obtuse', t: 'choice', text: 'Can a triangle have two obtuse angles (bigger than 90°)?', options: ['Yes, if it is very flat', 'No, never', 'Only if it is large'], answer: 1,
+            wrong: { 0: 'Add two angles just over 90°. What is left?', 2: 'Size does not change the total.' }, why: 'Two angles over 90° already add up to more than 180°, leaving nothing for the third.' },
+          { id: 's', t: 'number', stretch: true, text: 'In an isosceles triangle, each bottom angle is **twice** the top angle. How big is the top angle?', unit: '°', answer: 36, why: 'Call the top *t*. Then *t* + 2*t* + 2*t* = 5*t* = 180, so *t* = 36°.', hint: 'Count everything in "top angles". How many are there in total?' },
+        ],
+      },
+      {
+        id: 'area', title: 'Slanted, not bigger',
+        steps: [
+          { id: 'h', t: 'hunch', text: 'You drag the top of a triangle far to the side, but keep it at the **same height**. What happens to the area?', options: ['It grows', 'It shrinks', 'It stays the same'] },
+          { id: 'slide', t: 'task', text: 'Slide the top sideways and watch the area. Then make the area **exactly 20 cm²**.', w: { type: 'shear', base: 8, goal: 20 },
+            why: 'Sliding does nothing. Only the base and the height count: area = base × height ÷ 2 = 8 × 5 ÷ 2 = 20.', hint: 'A rectangle of 8 by that height would be 40 cm².' },
+          { id: 'tri', t: 'number', text: 'A triangle has base 10 cm and height 6 cm. What is its area?', unit: 'cm²', answer: 30, why: '10 × 6 = 60 is the rectangle around it. The triangle is half: 30.', hint: 'It is half of a rectangle.' },
+          { id: 'para', t: 'number', text: 'A parallelogram has base 9 cm and height 4 cm. What is its area?', unit: 'cm²', answer: 36, why: 'Cut off the slanted end and move it to the other side: you get a 9 by 4 rectangle.', hint: 'Can you turn it into a rectangle?' },
+          { id: 'double', t: 'choice', text: 'You make every side of a square twice as long. The area becomes…', options: ['2 times as big', '4 times as big', '8 times as big'], answer: 1,
+            wrong: { 0: 'It gets twice as wide *and* twice as tall.', 2: 'That would be the volume of a cube.' }, why: '2 × 2 = 4. A 3 by 3 square is 9, a 6 by 6 square is 36.' },
+          { id: 's', t: 'number', stretch: true, text: 'A trapezium has parallel sides of 6 cm and 10 cm, and a height of 5 cm. What is its area?', unit: 'cm²', answer: 40, why: 'Draw a diagonal: two triangles with height 5. 6 × 5 ÷ 2 = 15 and 10 × 5 ÷ 2 = 25, together 40.', hint: 'Split it into two triangles.' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'patterns', subject: 'Maths', title: 'Patterns and formulas', tone: 'sun', art: 'line',
+    blurb: 'Describe a pattern once, then predict any step.',
+    skills: ['pattern'],
+    lessons: [
+      {
+        id: 'matches', title: 'Matchstick squares',
+        steps: [
+          { id: 'h', t: 'hunch', text: 'One square takes 4 matches. Two squares side by side share a match, so they take 7. How many for a row of 10?', options: ['40', '34', '31'] },
+          { id: 'graph', t: 'task', text: 'The dots show the matches for 0, 1, 2 and 3 squares. Fit your line through them.', w: { type: 'line', target: { a: 3, b: 1 }, dots: [[0, 1], [1, 4], [2, 7], [3, 10]], start: { a: 1, b: 3 } },
+            why: 'You begin with 1 match, and each square adds 3. So matches = 3 × squares + 1, and 10 squares take 31.', hint: '*a* is what each new square adds.' },
+          { id: 'twenty', t: 'number', text: 'How many matches for a row of 20 squares?', answer: 61, why: '3 × 20 + 1 = 61.', hint: 'matches = 3 × squares + 1' },
+          { id: 'back', t: 'number', text: 'You have 100 matches. How many squares can the row have?', answer: 33, why: 'Take off the first match: 99. Then 99 ÷ 3 = 33.', hint: 'Work backwards: first undo the + 1.' },
+          { id: 'formula', t: 'choice', text: 'Which formula gives 5, 9, 13, 17, … for *n* = 1, 2, 3, 4?', options: ['*n* + 4', '5*n*', '4*n* + 1'], answer: 2,
+            wrong: { 0: 'That gives 5, 6, 7, 8.', 1: 'That gives 5, 10, 15.' }, why: 'It grows by 4 each time, so 4*n*. For *n* = 1 that is 4, so you need 1 more.' },
+          { id: 's', t: 'number', stretch: true, text: 'Now a row of **triangles** sharing sides: 3, 5, 7, … matches. How many triangles can you make with 99 matches?', answer: 49, why: 'matches = 2*n* + 1. So 2*n* = 98 and *n* = 49.', hint: 'First find the formula.' },
+        ],
+      },
+      {
+        id: 'words', title: 'Formulas in words',
+        steps: [
+          { id: 'h', t: 'hunch', text: 'Renting a kayak costs €4 plus €2 an hour. Is 6 hours twice as expensive as 3 hours?', options: ['Yes, exactly twice', 'Less than twice', 'More than twice'] },
+          { id: 'graph', t: 'task', text: 'The dots are kayak prices after 0, 1 and 3 hours. Fit the line.', w: { type: 'line', target: { a: 2, b: 4 }, dots: [[0, 4], [1, 6], [3, 10]], start: { a: 1, b: 0 } },
+            why: 'cost = 2 × hours + 4. Three hours cost €10 and six hours €16: less than twice, because you pay the €4 only once.', hint: 'What do you pay for 0 hours?' },
+          { id: 'seven', t: 'number', text: 'cost = 2 × hours + 4. What do 7 hours cost?', unit: 'euros', answer: 18, why: '2 × 7 + 4 = 18.', hint: 'Put 7 in the place of hours.' },
+          { id: 'meaning', t: 'choice', text: 'cost = 3 × hours + 5. What does the 5 mean?', options: ['The price per hour', 'A fixed amount you always pay', 'The number of hours'], answer: 1,
+            wrong: { 0: 'That is the number multiplied by the hours.', 2: 'The hours can change, the 5 cannot.' }, why: 'With 0 hours you would still pay €5.' },
+          { id: 'taxi', t: 'number', text: 'A taxi costs €3 plus €2 per km. You pay €17. How many km did you ride?', unit: 'km', answer: 7, why: '17 − 3 = 14, and 14 ÷ 2 = 7.', hint: 'Take off the fixed part first.' },
+          { id: 's', t: 'number', stretch: true, text: 'Gym A: €10 a month plus €2 per visit. Gym B: €4 per visit, nothing else. At how many visits a month do they cost the same?', unit: 'visits', answer: 5, why: 'B costs €2 more per visit, so the €10 is used up after 5 visits. Both cost €20 then. You have just solved 2*n* + 10 = 4*n*.', hint: 'How much more does B cost for each visit?' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'matter', subject: 'Science', title: 'Hot, cold and matter', tone: 'coral', art: 'flask',
+    blurb: 'What particles do when things melt, boil and mix.',
+    skills: ['mixing'],
+    lessons: [
+      {
+        id: 'states', title: 'Solid, liquid, gas',
+        steps: [
+          { id: 'h', t: 'hunch', text: 'Water boils in a pan. What is inside the big bubbles?', options: ['Air', 'Water vapour', 'Nothing'] },
+          { id: 'mix', t: 'task', text: 'Find a temperature where **water is solid**, **alcohol is liquid** and **nitrogen is a gas**.', w: { type: 'states', want: { water: 'solid', alcohol: 'liquid', nitrogen: 'gas' } },
+            why: 'Anything between −114 °C and 0 °C works. Every substance has its own melting and boiling point. In boiling water, liquid turns to gas everywhere inside, so the bubbles are water vapour.', hint: 'Go below 0 °C, but not too far.' },
+          { id: 'particles', t: 'choice', text: 'Butter melts. What happens to its particles?', options: ['They get bigger', 'They melt and become soft', 'They stay the same but can move past each other'], answer: 2,
+            wrong: { 0: 'The particles do not change size.', 1: 'A single particle cannot be soft or liquid. Those words describe the whole lump.' }, why: 'In a solid, particles are stuck in place and only vibrate. In a liquid they slide around each other. The particles themselves do not change.' },
+          { id: 'flame', t: 'choice', text: 'Water is already boiling. You turn the flame up. The water gets…', options: ['Hotter than 100 °C', 'No hotter, it just boils away faster', 'Cooler'], answer: 1,
+            wrong: { 0: 'All the extra heat goes into something else. What?', 2: 'You are adding heat.' }, why: 'At normal pressure water stays at 100 °C while it boils. The extra heat goes into turning liquid into gas. So pasta does not cook faster on a higher flame.' },
+          { id: 'mercury', t: 'number', text: 'Mercury melts at −39 °C and boils at 357 °C. Over how many degrees is it liquid?', unit: '°C', answer: 396, why: '39 degrees up to zero, and then 357 more: 396.', hint: 'First go from −39 to zero.' },
+          { id: 's', t: 'choice', stretch: true, text: 'A glass is filled to the brim, with an ice cube floating in it. The ice melts. What happens?', options: ['The glass overflows', 'The level stays the same', 'The level drops'], answer: 1,
+            wrong: { 0: 'The ice sticks out, but water takes up less room than ice.', 2: 'The melted water does fill the space again.' }, why: 'A floating ice cube pushes aside exactly its own weight in water. When it melts it becomes that same amount of water, and fits exactly.' },
+        ],
+      },
+      {
+        id: 'heat', title: 'Heat on the move',
+        steps: [
+          { id: 'h', t: 'hunch', text: 'A metal spoon and a wooden spoon lie in the same drawer all night. The metal one feels colder. Which **is** colder?', options: ['The metal one', 'The wooden one', 'Neither'] },
+          { id: 'distil', t: 'task', text: 'You want to separate alcohol from water by heating. Find a temperature where **alcohol is a gas** but **water is still liquid**.', w: { type: 'states', want: { water: 'liquid', alcohol: 'gas' } },
+            why: 'Between 78 °C and 100 °C. The alcohol leaves as gas, and you can catch and cool it. That is called distillation. (In a real mixture some water comes along.)', hint: 'Alcohol boils at 78 °C.' },
+          { id: 'snowman', t: 'choice', text: 'You put a winter coat on a snowman on a sunny day. He melts…', options: ['Faster', 'Slower', 'Just as fast'], answer: 1,
+            wrong: { 0: 'Does a coat *make* heat?', 2: 'The coat does slow something down.' }, why: 'A coat does not make heat, it slows heat down. It keeps heat inside you, and outside the snowman.' },
+          { id: 'spoon', t: 'choice', text: 'So why does the metal spoon feel colder?', options: ['It carries heat away from your hand faster', 'Metal attracts cold', 'It has a lower temperature'], answer: 0,
+            wrong: { 1: 'Cold does not move. Heat does.', 2: 'After a whole night both are at room temperature.' }, why: 'Your skin notices how quickly it loses heat. Metal conducts well, wood hardly at all.' },
+          { id: 'mix', t: 'number', text: 'You mix 200 g of water at 20 °C with 200 g at 80 °C. What temperature do you get?', unit: '°C', answer: 50, why: 'Equal amounts meet in the middle: (20 + 80) ÷ 2 = 50.', hint: 'Equal amounts, so exactly halfway.' },
+          { id: 's', t: 'number', stretch: true, text: 'Now you mix 100 g at 80 °C with **300 g** at 20 °C. What temperature do you get?', unit: '°C', answer: 35, why: 'There is three times as much cold water, so it warms up three times less than the hot water cools. The gap is 60 degrees: 15 up and 45 down. That gives 35 °C.', hint: 'Imagine four cups of 100 g: 80, 20, 20 and 20. What is the average?' },
+        ],
+      },
+    ],
+  },
+];

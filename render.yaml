@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: hunch
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      # Render asks for these three when you create the Blueprint.
+      - key: DATABASE_URL   # Postgres connection string, for example from Neon
+        sync: false
+      - key: FAMILY_CODE    # lets learners in
+        sync: false
+      - key: PARENT_CODE    # opens the parent overview; must differ from FAMILY_CODE
+        sync: false
